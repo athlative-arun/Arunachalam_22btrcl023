@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Shortener</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffffff, #ffffff);
+      color: #333;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 50px;
+      border-radius: 16px;
+      box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.15);
+      width: 500px;
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      color: #ff6600;
+      margin-bottom: 30px;
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #555;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 25px;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+      background: #fafafa;
+      color: #333;
+      font-size: 18px;
+      transition: 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: #ff6600;
+      background: #fff;
+      outline: none;
+      box-shadow: 0 0 8px rgba(255, 102, 0, 0.3);
+    }
+
+    button {
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #ff6600, #ff3300);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #ff3300, #cc0000);
+      transform: scale(1.05);
+    }
+
+    p {
+      margin-top: 25px;
+      font-size: 20px;
+      color: #333;
+    }
+
+    a {
+      color: #ff3300;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1> URL Shortener </h1>
+    <form action="/shorten" method="post">
+      <label for="longUrl">Enter Long URL:</label>
+      <input type="text" id="longUrl" name="longUrl" required>
+      <button type="submit">Shorten</button>
+    </form>
+    <% if(shortUrl) { %>
+      <p>Short URL: 
+        <a href="<%= shortUrl %>" target="_blank"><%= shortUrl %></a>
+      </p> 
+    <% } %>
+  </div>
+</body>
+</html>
